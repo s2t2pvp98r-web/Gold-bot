@@ -35,3 +35,6 @@ jobs:
           DRY_RUN: ${{ vars.SCALP_DRY_RUN || 'true' }}
           MODE: scalp
           BOT_TAG: SCALP
+          BT_PAGES: ${{ vars.BT_PAGES }}
+          TF_MIN: ${{ vars.TF_MIN }}
+          SPREAD: ${{ vars.SPREAD }}
