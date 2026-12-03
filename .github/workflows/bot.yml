@@ -38,8 +38,3 @@ jobs:
           H1_FILTER: ${{ vars.H1_FILTER }}
           RISK_PCT: ${{ vars.RISK_PCT }}
           ALERTS: ${{ vars.ALERTS }}
-          SESSION_START: ${{ vars.SESSION_START }}
-          SESSION_END: ${{ vars.SESSION_END }}
-          MIN_SCORE: ${{ vars.MIN_SCORE }}
-          BT_PAGES: ${{ vars.BT_PAGES }}
-          SPREAD: ${{ vars.SPREAD }}
