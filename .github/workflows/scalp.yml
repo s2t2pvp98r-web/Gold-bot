@@ -1,0 +1,37 @@
+name: gold-scalp
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: الأمر
+        type: choice
+        default: run
+        options:
+          - run
+          - report
+          - backtest
+          - grid
+concurrency:
+  group: gold-scalp
+  cancel-in-progress: false
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python bot_scalp.py ${{ github.event.inputs.command || 'run' }}
+        env:
+          CAPITAL_API_KEY: ${{ secrets.CAPITAL_API_KEY }}
+          CAPITAL_EMAIL: ${{ secrets.CAPITAL_EMAIL }}
+          CAPITAL_PASSWORD: ${{ secrets.CAPITAL_PASSWORD }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DRY_RUN: ${{ vars.SCALP_DRY_RUN || 'true' }}
+          MODE: scalp
+          BOT_TAG: SCALP
