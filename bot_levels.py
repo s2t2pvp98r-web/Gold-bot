@@ -41,9 +41,25 @@ FOMC_2026 = [(1, 28), (3, 18), (4, 29), (6, 17), (7, 29), (9, 16), (10, 28), (12
 def utcnow():
     return dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
 
+LOCAL_TZ = _e("LOCAL_TZ", "Africa/Algiers")
+_TRE = re.compile(r"(?:(?P<d>\d{4}-\d{2}-\d{2}) )?(?P<h>\d{2}):(?P<m>\d{2}) UTC")
 
+
+def _loc(m):
+    try:
+        d = m.group("d") or utcnow().strftime("%Y-%m-%d")
+        t = dt.datetime.strptime(f"{d} {m.group('h')}:{m.group('m')}", "%Y-%m-%d %H:%M")
+        t = t.replace(tzinfo=dt.timezone.utc).astimezone(ZoneInfo(LOCAL_TZ))
+        return (t.strftime("%Y-%m-%d %H:%M") if m.group("d") else t.strftime("%H:%M")) + " 🇩🇿"
+    except Exception:
+        return m.group(0)
+
+
+def to_local(msg):
+    return _TRE.sub(_loc, msg)
 # ---------------------------------------------------------------- تيليجرام
 def tg(msg):
+    msg = to_local(msg)
     print(msg)
     t, c = os.getenv("TELEGRAM_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
     if not (t and c):
@@ -323,7 +339,7 @@ def fed_stats(cap):
 
 # ---------------------------------------------------------------- التحليل
 def fmt_t(t):
-    return t.strftime("%H:%M")
+      return t.replace(tzinfo=dt.timezone.utc).astimezone(ZoneInfo(LOCAL_TZ)).strftime("%H:%M")
 
 
 def build_analysis(m15, h1, h4, now):
