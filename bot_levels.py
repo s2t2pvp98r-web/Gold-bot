@@ -542,7 +542,7 @@ def run():
         bot_signals.extra(cap, m15, now)
     except Exception:
         traceback.print_exc()
-          try:
+    try:
         import bot_smc
         bot_smc.signals(sys.modules[__name__], cap, m15, now)
     except Exception:
