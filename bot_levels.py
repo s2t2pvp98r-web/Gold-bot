@@ -537,8 +537,6 @@ def run():
             fn(cap, m15, now)
         except Exception:
             traceback.print_exc()
-
-
     try:
         import bot_signals
         bot_signals.extra(cap, m15, now)
