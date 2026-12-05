@@ -12,6 +12,8 @@ on:
           - fed
           - backtest
           - grid
+          - btc
+          - btcbt
 concurrency:
   group: gold-levels
   cancel-in-progress: false
