@@ -533,6 +533,11 @@ def news_alerts(cap, m15, now):
 
 def run():
     now = utcnow()
+    try:
+        import bot_btc
+        bot_btc.run(sys.modules[__name__], now)
+    except Exception:
+        traceback.print_exc()
     if market_closed(now):
         print("السوق مغلق")
         return
@@ -677,5 +682,11 @@ if __name__ == "__main__":
         cmd_backtest()
     elif cmd == "grid":
         cmd_grid()
+    elif cmd == "btc":
+        import bot_btc
+        bot_btc.cmd_now(sys.modules[__name__])
+    elif cmd == "btcbt":
+        import bot_btc
+        bot_btc.cmd_backtest(sys.modules[__name__])
     else:
         run()
