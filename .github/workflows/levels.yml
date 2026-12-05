@@ -29,6 +29,7 @@ jobs:
       - run: pip install requests matplotlib
       - run: python bot_levels.py ${{ github.event.inputs.command || 'run' }}
         env:
+          BTC_COST_PCT: "0.1"
           CAPITAL_API_KEY: ${{ secrets.CAPITAL_API_KEY }}
           CAPITAL_EMAIL: ${{ secrets.CAPITAL_EMAIL }}
           CAPITAL_PASSWORD: ${{ secrets.CAPITAL_PASSWORD }}
