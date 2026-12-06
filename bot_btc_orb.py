@@ -9,8 +9,8 @@ from zoneinfo import ZoneInfo
 
 GRAN = 900                                   # bougies 15 min
 DAYS = int(os.getenv("ORB_DAYS", "60"))
-SESSIONS = os.getenv("ORB_SESSIONS", "00:00,13:30").split(",")   # heures UTC
-RANGE_MIN = int(os.getenv("ORB_RANGE_MIN", "30"))                # duree du range
+SESSIONS = os.getenv("ORB_SESSIONS", "13:30").split(",")   # heures UTC
+RANGE_MIN = int(os.getenv("ORB_RANGE_MIN", "60"))                # duree du range
 WINDOW_H = float(os.getenv("ORB_WINDOW_H", "8"))                 # duree de vie du trade
 STOP_MODE = os.getenv("ORB_STOP", "mid")                         # mid | opposite
 COST = float(os.getenv("BTC_COST_PCT", "0.1")) / 100
