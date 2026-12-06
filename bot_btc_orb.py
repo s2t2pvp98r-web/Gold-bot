@@ -119,11 +119,13 @@ def backtest(cs, now_ts):
     cut = int(len(tr) * 0.7)
     train, test = tr[:cut], tr[cut:]
     tg = targets(train)
-    print(f"Sessions {SESSIONS}, range {RANGE_MIN}min, stop={STOP_MODE}, cout={COST:.2%}")
+    out = [f"BTC ORB backtest | {DAYS}j | sessions {SESSIONS} | range {RANGE_MIN}min | stop={STOP_MODE} | cout {COST:.2%}"]
     if not tg:
-        print("pas assez de trades"); return
-    for name, (k, p) in zip(("T1", "T2", "T3"), tg):
-        print(f"{name} = {k:.2f} x range (atteint {p:.0%}) | train: {stats(train, k)} | TEST: {stats(test, k)}")
+        out.append("pas assez de trades")
+    else:
+        for name, (k, p) in zip(("T1", "T2", "T3"), tg):
+            out.append(f"{name} = {k:.2f} x range (atteint {p:.0%})\n  train: {stats(train, k)}\n  TEST: {stats(test, k)}")
+    tg_send("\n".join(out))
 
 
 def tg_send(text):
