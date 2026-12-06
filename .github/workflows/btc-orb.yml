@@ -1,0 +1,28 @@
+name: btc-orb
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: الأمر
+        type: choice
+        default: run
+        options:
+          - run
+          - backtest
+concurrency:
+  group: btc-orb
+  cancel-in-progress: false
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python bot_btc_orb.py ${{ github.event.inputs.command || 'run' }}
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BTC_COST_PCT: "0.1"
